@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SqlDialectMappings">
+    <file url="file://$APPLICATION_CONFIG_DIR$/consoles/db/9433427c-6701-49b6-a247-6936173e884c/console_1.sql" dialect="MySQL" />
+  </component>
+</project>

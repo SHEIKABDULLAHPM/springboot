@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Document</title>
+</head>
+<body>
+    <h2>Welcome to my website</h2>
+    <button onclick="getAllStudents()">show student details</button>
+    <a href="/register.html">Register</a>
+
+    <div id="students"></div>
+
+    
+
+</body>
+
+<script>
+    function getAllStudents() {
+        fetch("http://localhost:8080/students")
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                const container = document.getElementById("students");
+
+                if (!Array.isArray(data) || data.length === 0) {
+                    container.innerHTML = "<p>No students found.</p>";
+                    return;
+                }
+
+                const rows = data
+                    .map(student => {
+                        const values = Object.values(student).map(String);
+                        return `<li>${values.join(" | ")}</li>`;
+                    })
+                    .join("");
+
+                container.innerHTML = `<h3>Student Details</h3><ul>${rows}</ul>`;
+            })
+            .catch(error => console.error('Error fetching student details:', error));
+    }
+</script>
+
+
+</html>
